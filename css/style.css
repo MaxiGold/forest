@@ -1,0 +1,235 @@
+/* Custom AdminLTE modifications */
+.main-sidebar {
+    background: linear-gradient(180deg, #198754 0%, #14532D 100%);
+    /* Vert clair -> vert foncé */
+}
+
+.sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active,
+.sidebar-light-primary .nav-sidebar>.nav-item>.nav-link.active {
+    background-color: #18553d !important;
+    color: #fff;
+}
+
+.nav-sidebar .nav-item>.nav-link.active {
+    background-color: #FACC15;
+    /* Jaune clair */
+    color: #1F2937;
+    font-weight: bold;
+}
+
+.info-box {
+    box-shadow: 0 0 1px rgba(0, 0, 0, .125), 0 1px 3px rgba(0, 0, 0, .2);
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.info-box-icon {
+    border-radius: 0.5rem 0 0 0.5rem;
+}
+
+.bg-primary {
+    background: linear-gradient(45deg, #34D399, #0e331b) !important;
+}
+
+/* === GRADIENTS === */
+.bg-primary-gradient {
+    background: linear-gradient(45deg, #34D399, #16A34A);
+    /* Jaune doux */
+}
+
+.bg-success-gradient {
+    background: linear-gradient(45deg, #f19d2e, #f2a219);
+    /* Vert clair + foncé */
+}
+
+.bg-warning-gradient {
+    background: linear-gradient(45deg, #35d9c1, #06d8ef);
+    /* Jaune pastel */
+}
+
+.bg-danger-gradient {
+    background: linear-gradient(45deg, #f33131, #f94141);
+    /* Rouge clair -> rouge foncé */
+}
+
+.card {
+    border-radius: 0.75rem;
+    box-shadow: 0 0 1px rgba(0, 0, 0, .125), 0 1px 3px rgba(0, 0, 0, .2);
+}
+
+.chart-container {
+    position: relative;
+    height: 350px;
+}
+
+.map-container {
+    height: 400px;
+    border-radius: 0.75rem;
+}
+
+/* === UPLOAD AREA === */
+.upload-area {
+    border: 3px dashed #d1d5db;
+    border-radius: 0.75rem;
+    padding: 3rem 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #fefce8 0%, #fffde7 100%);
+    /* Blanc -> jaune très clair */
+}
+
+.upload-area:hover {
+    border-color: #FACC15;
+    background: linear-gradient(135deg, #fff9c2 0%, #fde68a 100%);
+    transform: translateY(-2px);
+}
+
+.upload-area.dragover {
+    border-color: #16A34A;
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    transform: scale(1.02);
+}
+
+.loading {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* === DARK MODE === */
+.dark .content-wrapper,
+.dark .main-footer {
+    background-color: #1f2937;
+    color: #f9fafb;
+}
+
+.dark .card {
+    background-color: #374151;
+    color: #f9fafb;
+    border-color: #4b5563;
+}
+
+.dark .upload-area {
+    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    border-color: #6b7280;
+    color: #f9fafb;
+}
+
+.dark .upload-area:hover {
+    border-color: #FACC15;
+    background: linear-gradient(135deg, #166534 0%, #14532D 100%);
+}
+
+/* === WORLD MAP === */
+.world-map {
+    background: linear-gradient(135deg, #16A34A 0%, #FACC15 100%);
+    border-radius: 0.75rem;
+    color: white;
+}
+
+/* === MOBILE RESPONSIVE === */
+@media (max-width: 768px) {
+    .upload-area {
+        padding: 2rem 1rem;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .map-container {
+        height: 300px;
+    }
+
+    .info-box {
+        margin-bottom: 0.75rem;
+    }
+
+    .main-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .main-sidebar.open {
+        transform: translateX(0);
+    }
+}
+
+/* === ANIMATIONS === */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .5;
+    }
+}
+
+/* === MAP SPECIFIC === */
+.map-marker-pulse {
+    animation: mapPulse 2s infinite;
+}
+
+@keyframes mapPulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.comparison-marker {
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.comparison-marker:hover {
+    transform: scale(1.1);
+}
